@@ -37,11 +37,13 @@
     opacity: 0.2;
   }
 }
+
 .navbar,
 main {
   position: relative;
   z-index: 1;
 }
+
 /* FLOATING NAVBAR */
 
 .navbar {
@@ -99,6 +101,7 @@ main {
 .navbar-links a:hover {
   color: var(--accent);
 }
+
 /* HERO SECTION */
 
 .hero {
@@ -199,37 +202,32 @@ main {
   align-items: center;
 }
 
-.avatar-placeholder {
+/* DIGITAL TWIN */
+
+.digital-twin {
   width: 350px;
-  height: 420px;
-  border: 1px solid rgba(0, 217, 255, 0.3);
-  border-radius: 20px;
+  height: 430px;
 
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 12px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(0, 217, 255, 0.08),
-    rgba(13, 25, 43, 0.8)
+  overflow: hidden;
+}
+
+.twin-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 10px 25px rgba(0, 217, 255, 0.12)
   );
-
-  color: var(--accent);
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: 2px;
-
-  box-shadow: 0 0 40px rgba(0, 217, 255, 0.08);
 }
 
-.avatar-placeholder span {
-  color: var(--text-secondary);
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0;
-}
 /* COMMON SECTION STYLING */
 
 .section {
@@ -260,6 +258,7 @@ main {
 .section-heading h2 span {
   color: var(--accent);
 }
+
 /* ABOUT SECTION */
 
 .about-content {
@@ -279,6 +278,7 @@ main {
   font-size: 16px;
   line-height: 2;
 }
+
 /* SKILLS SECTION */
 
 .skills-content {
@@ -313,6 +313,7 @@ main {
   font-size: 15px;
   line-height: 1.8;
 }
+
 /* PROJECTS SECTION */
 
 .projects-content {
@@ -353,6 +354,7 @@ main {
   font-size: 13px;
   font-weight: 600;
 }
+
 /* EXPERIENCE SECTION */
 
 .experience-content {
@@ -387,6 +389,7 @@ main {
   font-size: 15px;
   line-height: 1.8;
 }
+
 /* CONTACT SECTION */
 
 .contact-content {
@@ -430,6 +433,7 @@ main {
   color: var(--accent);
   transform: translateY(-3px);
 }
+
 /* RESPONSIVE DESIGN */
 
 /* TABLETS */
@@ -448,7 +452,7 @@ main {
     gap: 25px;
   }
 
-  .avatar-placeholder {
+  .digital-twin {
     width: 280px;
     height: 350px;
   }
@@ -489,9 +493,9 @@ main {
     justify-content: center;
   }
 
-  .avatar-placeholder {
+  .digital-twin {
     width: 260px;
-    height: 300px;
+    height: 320px;
   }
 
   .section {
@@ -512,6 +516,7 @@ main {
     padding: 30px 20px;
   }
 }
+
 /* CURSOR PARTICLE TRAIL */
 
 .cursor-particle {
@@ -541,5 +546,91 @@ main {
       -50%,
       calc(-50% - 35px)
     ) scale(0);
+  }
+}
+
+/* GOOGLE LOGIN SCREEN */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #202124;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 50px 35px;
+  text-align: center;
+
+  background: #303134;
+  border: 1px solid #5f6368;
+  border-radius: 22px;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: loginAppear 0.7s ease;
+}
+
+.login-card h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.login-card > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.login-card small {
+  display: block;
+  margin-top: 28px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.login-error {
+  color: #ff6b6b !important;
+  margin-top: 20px;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-primary);
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOGIN RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 40px 22px;
+  }
+
+  .login-card h1 {
+    font-size: 25px;
   }
 }

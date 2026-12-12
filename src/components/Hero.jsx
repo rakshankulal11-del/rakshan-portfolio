@@ -30,13 +30,15 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="hero-visual">
-        {/* Digital twin will be added here later */}
-        <div className="avatar-placeholder">
-          DIGITAL TWIN
-          <span>Coming Soon</span>
-        </div>
-      </div>
+    <div className="hero-visual">
+    <div className="digital-twin">
+    <img
+      src="/images/rakshan-potrait1.png"
+      alt="Portrait of Rakshan"
+      className="twin-image"
+    />
+    </div>
+    </div>
     </section>
   );
 };
