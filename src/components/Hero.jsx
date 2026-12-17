@@ -33,7 +33,7 @@ const Hero = () => {
     <div className="hero-visual">
     <div className="digital-twin">
     <img
-      src="/images/rakshan-potrait1.png"
+      src="/images/rakshan1.png"
       alt="Portrait of Rakshan"
       className="twin-image"
     />
